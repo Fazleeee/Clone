@@ -1,4 +1,4 @@
-const CACHE_NAME = "uas-alpro-offline-v4";
+const CACHE_NAME = "uas-alpro-offline-v5";
 const PRECACHE_URLS = ["./", "./index.html"];
 
 self.addEventListener("install", (event) => {
