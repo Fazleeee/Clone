@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAS Algoritma dan Pemrograman (Moodle)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navy Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="student-name">aa</div>
+        <div class="student-npm">NPM: 11</div>
+      </div>
+
+      <h1 class="exam-title" id="examTitle" title="Klik ganda untuk layar penuh">
+        UAS Algoritma dan Pemrograman (Moodle)
+      </h1>
+
+      <div class="header-right">
+        <span class="timer" id="timerDisplay" aria-live="off">01:00:00</span>
+        <span class="save-status" id="saveStatus">Tersimpan --:--:--</span>
+        <button type="button" class="btn-submit" id="submitBtn">Submit Ujian</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Daftar Soal -->
+      <aside class="sidebar" aria-label="Daftar Soal">
+        <div class="sidebar-heading">Daftar Soal</div>
+        <div class="panel sidebar-list" id="questionList" role="listbox" aria-label="Daftar Soal"></div>
+      </aside>
+
+      <!-- Right Column: Soal, Editor Jawaban, Tombol Test, Output -->
+      <section class="editor-column">
+        <div class="panel question-panel" id="questionPanel" tabindex="0" aria-label="Deskripsi Soal"></div>
+
+        <div class="panel code-panel">
+          <textarea
+            id="codeEditor"
+            class="code-editor"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            aria-label="Editor Jawaban C++"
+          ></textarea>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-run" id="runTestBtn">
+            <span class="play-icon" aria-hidden="true">&#9654;</span>
+            <span>Jalankan Test Publik</span>
+          </button>
+        </div>
+
+        <div class="panel output-panel" id="outputPanel" aria-live="polite" aria-label="Hasil Test Publik"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Footer -->
+    <footer class="bottom-footer">
+      <span class="footer-info">Versi 1.2.2 | Contact person: EP_TI_Unpad</span>
+      <button type="button" class="btn-fullscreen" id="fullscreenBtn" title="Mode Layar Penuh (F11)">
+        <svg class="fs-icon" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
+        </svg>
+        <span id="fullscreenLabel">Fullscreen</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-backdrop" id="submitModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 class="modal-title" id="modalTitle">Konfirmasi Submit Ujian</h2>
+      <p class="modal-text" id="modalBody">
+        Apakah Anda yakin ingin mengumpulkan semua jawaban ujian sekarang?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-cancel" id="modalCancelBtn">Batal</button>
+        <button type="button" class="modal-btn modal-btn-confirm" id="modalConfirmBtn">Ya, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
