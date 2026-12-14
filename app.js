@@ -419,28 +419,56 @@ modalConfirmBtn.addEventListener("click", () => {
   submitModal.hidden = true;
 });
 
-// Fullscreen toggle
+// Fullscreen toggle (supports standard + WebKit/MS prefixes and Alt+Enter shortcut)
+function getFullscreenElement() {
+  return (
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.msFullscreenElement ||
+    null
+  );
+}
+
 function syncFullscreenButton() {
-  const active = Boolean(document.fullscreenElement);
+  const active = Boolean(getFullscreenElement());
   fullscreenLabel.textContent = active ? "Keluar Fullscreen" : "Fullscreen";
+  fullscreenBtn.classList.toggle("is-fullscreen", active);
 }
 
 async function toggleFullscreen() {
+  const root = document.documentElement;
   try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
+    if (!getFullscreenElement()) {
+      const enter =
+        root.requestFullscreen ||
+        root.webkitRequestFullscreen ||
+        root.msRequestFullscreen;
+      if (!enter) throw new Error("unsupported");
+      await enter.call(root);
     } else {
-      await document.exitFullscreen();
+      const exit =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.msExitFullscreen;
+      if (exit) await exit.call(document);
     }
+    syncFullscreenButton();
   } catch {
-    // Beberapa environment membatasi Fullscreen API; pengguna tetap bisa menekan F11
+    fullscreenLabel.textContent = "Tekan F11 / Fn+F11";
+    setTimeout(syncFullscreenButton, 3000);
   }
-  syncFullscreenButton();
 }
 
 fullscreenBtn.addEventListener("click", toggleFullscreen);
 examTitle.addEventListener("dblclick", toggleFullscreen);
 document.addEventListener("fullscreenchange", syncFullscreenButton);
+document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+document.addEventListener("keydown", (event) => {
+  if (event.altKey && event.key === "Enter") {
+    event.preventDefault();
+    toggleFullscreen();
+  }
+});
 
 // Init
 updateTimerView();
