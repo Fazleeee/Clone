@@ -564,21 +564,48 @@ const QUESTIONS = [
     requiredTokens: ["struct", "fstream", "hasil.txt", "main"],
     starterCode: `#include <iostream>
 #include <fstream>
+#include <string>
 using namespace std;
 
-// Konstanta global (jika diperlukan)
-// Tipe data buatan (jika diperlukan)
-// Prototipe fungsi (jika diperlukan)
+typedef struct {
+    string nama;
+    int nilai;
+} mhs;
 
-int main() {
-    // Variabel lokal
-    // Input
-    // Proses
-    // Output
-    return 0;
+void tulisfile(mhs *p, int n) {
+    ofstream offile("hasil.txt");
+    if (!offile.is_open()) return;
+
+    for (int i = 0; i < n; i++) {
+        offile << (*(p + i)).nama << " " << (*(p + i)).nilai << "\\n";
+    }
+    offile.close();
 }
 
-// Definisi fungsi
+void tampilkan() {
+    ifstream infile("hasil.txt");
+    if (!infile.is_open()) return;
+
+    string baris;
+    while (getline(infile, baris)) {
+        cout << baris << "\\n";
+    }
+    infile.close();
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    mhs p[50];
+    for (int i = 0; i < n; i++) {
+        cin >> p[i].nama >> p[i].nilai;
+    }
+
+    tulisfile(p, n);
+    tampilkan();
+    return 0;
+}
 `,
   },
   {
@@ -587,58 +614,102 @@ int main() {
     title: "Bilangan prima rekursif",
     timeHint: "Saran waktu: 25 menit",
     description:
-      "Baca sebuah bilangan bulat positif N (1-10000). Buat fungsi rekursif untuk memeriksa apakah suatu bilangan merupakan bilangan prima tanpa menggunakan perulangan di dalam fungsi pengecekan prima tersebut. Tampilkan \"PRIMA\" jika N adalah bilangan prima, atau \"BUKAN PRIMA\" jika bukan bilangan prima. Pada baris berikutnya, tampilkan semua bilangan prima dari 2 hingga N dipisahkan satu spasi, atau \"-\" jika tidak ada. Gunakan fungsi rekursif dengan parameter yang tepat serta iostream.",
+      "Baca bilangan bulat N (1-100), lalu N bilangan bulat. Buat fungsi rekursif untuk memeriksa apakah setiap bilangan merupakan bilangan prima tanpa perulangan di dalam fungsi pengecekan prima. Pada baris pertama tampilkan seluruh bilangan prima yang ditemukan sesuai urutan input dipisahkan satu spasi (atau \"NONE\" jika tidak ada). Pada baris kedua tampilkan banyaknya bilangan prima, dan pada baris ketiga tampilkan jumlah seluruh bilangan prima tersebut.",
     instruction:
       "Tulis program C++ lengkap. Gunakan scope variabel yang tepat. Jangan cetak prompt input. Nilai: algoritma dan konsep 13, pengujian output parsial 10, clean code 2.",
-    sampleInput: "10",
-    sampleOutput: "BUKAN PRIMA\n2 3 5 7",
+    sampleInput: "5\n4 7 2 9 11",
+    sampleOutput: "7 2 11\n3\n20",
     requiredTokens: ["iostream", "return", "main"],
     starterCode: `#include <iostream>
 using namespace std;
 
-// Konstanta global (jika diperlukan)
-// Tipe data buatan (jika diperlukan)
-// Prototipe fungsi (jika diperlukan)
-
-int main() {
-    // Variabel lokal
-    // Input
-    // Proses
-    // Output
-    return 0;
+bool cekPrima(int angka, int pembagi = 2) {
+    if (angka < 2) return false;
+    if (pembagi * pembagi > angka) return true;
+    if (angka % pembagi == 0) return false;
+    return cekPrima(angka, pembagi + 1);
 }
 
-// Definisi fungsi
+int main() {
+    int n;
+    cin >> n;
+
+    int data[100];
+    for (int i = 0; i < n; i++) {
+        cin >> data[i];
+    }
+
+    int banyak = 0;
+    int total = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (cekPrima(data[i])) {
+            if (banyak > 0) {
+                cout << " ";
+            }
+            cout << data[i];
+            banyak++;
+            total += data[i];
+        }
+    }
+
+    if (banyak == 0) {
+        cout << "NONE\\n";
+    } else {
+        cout << "\\n";
+    }
+    cout << banyak << "\\n";
+    cout << total << "\\n";
+
+    return 0;
+}
 `,
   },
   {
     id: "q3",
-    listLabel: "Diamond padat · saran 15 menit",
-    title: "Diamond padat",
+    listLabel: "Pola jam pasir penuh · saran 15 menit",
+    title: "Pola jam pasir penuh",
     timeHint: "Saran waktu: 15 menit",
     description:
-      "Baca sebuah bilangan bulat ganjil positif N (1-29) yang menyatakan tinggi sekaligus lebar maksimum pola belah ketupat (diamond). Cetak pola diamond padat menggunakan karakter '*' dengan spasi di sebelah kiri agar simetris, tanpa spasi berlebih di akhir setiap baris. Gunakan fungsi dan perulangan bersarang untuk mencetak bagian atas dan bawah pola.",
+      "Baca bilangan bulat positif N. Cetak pola jam pasir penuh menggunakan karakter '*' sebanyak 2N - 1 baris dengan lebar maksimum 2N - 1 bintang, penuh bintang tanpa rongga spasi di tengah dan tanpa spasi sisa di ujung kanan setiap baris. Gunakan hanya #include <iostream> dan nested loop di dalam fungsi modular.",
     instruction:
       "Tulis program C++ lengkap. Gunakan scope variabel yang tepat. Jangan cetak prompt input. Nilai: algoritma dan konsep 10, pengujian output parsial 10, clean code 5.",
-    sampleInput: "5",
-    sampleOutput: "  *\n ***\n*****\n ***\n  *",
+    sampleInput: "3",
+    sampleOutput: "*****\n ***\n  *\n ***\n*****",
     requiredTokens: ["iostream", "for", "main"],
     starterCode: `#include <iostream>
 using namespace std;
 
-// Konstanta global (jika diperlukan)
-// Tipe data buatan (jika diperlukan)
-// Prototipe fungsi (jika diperlukan)
+void cetakJamPasir(int n) {
+    // Bagian atas (menyempit dari 2n - 1 sampai 1 bintang)
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++) {
+            cout << " ";
+        }
+        for (int j = 2 * n - i * 2 - 1; j > 0; j--) {
+            cout << "*";
+        }
+        cout << "\\n";
+    }
 
-int main() {
-    // Variabel lokal
-    // Input
-    // Proses
-    // Output
-    return 0;
+    // Bagian bawah (melebar kembali dari 3 sampai 2n - 1 bintang)
+    for (int i = 1; i < n; i++) {
+        for (int j = n - 1 - i; j > 0; j--) {
+            cout << " ";
+        }
+        for (int j = 0; j < i * 2 + 1; j++) {
+            cout << "*";
+        }
+        cout << "\\n";
+    }
 }
 
-// Definisi fungsi
+int main() {
+    int n;
+    cin >> n;
+    cetakJamPasir(n);
+    return 0;
+}
 `,
   },
   {
@@ -647,34 +718,78 @@ int main() {
     title: "Sorting dan searching nilai",
     timeHint: "Saran waktu: 25 menit",
     description:
-      "Baca N (1-100), diikuti N bilangan bulat nilai mahasiswa (0-100), lalu sebuah bilangan bulat X yang dicari. Urutkan seluruh nilai secara menaik (ascending) menggunakan algoritma pengurutan yang ditulis sendiri di dalam fungsi (tanpa std::sort). Tampilkan seluruh nilai yang sudah terurut dalam satu baris dipisahkan spasi, lalu pada baris berikutnya tampilkan indeks berbasis 0 pertama ditemukannya X dengan binary search, atau -1 jika tidak ditemukan.",
+      "Baca N (1-100), lalu N baris yang masing-masing berisi NPM dan 3 nilai ujian, diikuti satu bilangan bulat NPM yang dicari. Hitung total nilai tiap mahasiswa, urutkan secara menurun berdasarkan total nilai (jika sama, urutkan menaik berdasarkan NPM), tampilkan setiap NPM dan total nilainya per baris, lalu cari NPM target dan tampilkan \"FOUND <NPM> <total>\" atau \"NOT FOUND\".",
     instruction:
       "Tulis program C++ lengkap. Gunakan scope variabel yang tepat. Jangan cetak prompt input. Nilai: algoritma dan konsep 13, pengujian output parsial 10, clean code 2.",
-    sampleInput: "5\n70 90 60 85 75\n85",
-    sampleOutput: "60 70 75 85 90\n3",
+    sampleInput: "3\n102 80 85 90\n101 90 90 90\n103 85 85 85\n102",
+    sampleOutput: "101 270\n102 255\n103 255\nFOUND 102 255",
     requiredTokens: ["iostream", "main"],
     starterCode: `#include <iostream>
 using namespace std;
 
-// Konstanta global (jika diperlukan)
-// Tipe data buatan (jika diperlukan)
-// Prototipe fungsi (jika diperlukan)
-
-int main() {
-    // Variabel lokal
-    // Input
-    // Proses
-    // Output
-    return 0;
+void hitungTotal(int data[100][5], int n) {
+    for (int i = 0; i < n; i++) {
+        data[i][4] = data[i][1] + data[i][2] + data[i][3];
+    }
 }
 
-// Definisi fungsi
+void urutkan(int data[100][5], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (data[j][4] < data[j + 1][4]) {
+                swap(data[j], data[j + 1]);
+            } else if (data[j][4] == data[j + 1][4]) {
+                if (data[j][0] > data[j + 1][0]) {
+                    swap(data[j], data[j + 1]);
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << data[i][0] << " " << data[i][4] << "\\n";
+    }
+}
+
+void cariNPM(int data[100][5], int n, int cari) {
+    int key = -1;
+    for (int i = 0; i < n; i++) {
+        if (data[i][0] == cari) {
+            key = i;
+            break;
+        }
+    }
+
+    if (key == -1) {
+        cout << "NOT FOUND\\n";
+    } else {
+        cout << "FOUND " << data[key][0] << " " << data[key][4] << "\\n";
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int data[100][5]; // 0: NPM, 1-3: nilai, 4: total
+    for (int i = 0; i < n; i++) {
+        cin >> data[i][0] >> data[i][1] >> data[i][2] >> data[i][3];
+    }
+
+    int cari;
+    cin >> cari;
+
+    hitungTotal(data, n);
+    urutkan(data, n);
+    cariNPM(data, n, cari);
+    return 0;
+}
 `,
   },
 ];
 
 const EXAM_DURATION_SECONDS = 60 * 60; // 60 menit hitung mundur saat halaman dibuka
-const STORAGE_KEY = "uas_alpro_answers_v1";
+const STORAGE_KEY = "uas_alpro_answers_v2";
 
 const timerDisplay = document.getElementById("timerDisplay");
 const saveStatus = document.getElementById("saveStatus");
@@ -859,7 +974,6 @@ function runPublicTest() {
   const q = QUESTIONS[activeIndex];
   const code = codeEditor.value;
   const trimmed = code.trim();
-  const isUnchanged = trimmed === q.starterCode.trim();
   const lines = [];
 
   lines.push(`[Test Publik] ${q.title}`);
@@ -875,8 +989,6 @@ function runPublicTest() {
       lines.push(`Status: PERINGATAN SINTAKS - Kurung kurawal tidak seimbang ({: ${openBraces}, }: ${closeBraces}).`);
     } else if (missing.length > 0) {
       lines.push(`Status: BELUM LENGKAP - Elemen wajib belum ditemukan: ${missing.join(", ")}.`);
-    } else if (isUnchanged) {
-      lines.push("Status: TEMPLATE AWAL - Belum ada implementasi logika program.");
     } else {
       lines.push("Status: PEMERIKSAAN STRUKTUR LULUS (mode browser lokal, tanpa kompilator g++).");
       lines.push("");
