@@ -133,9 +133,6 @@ const codeEditor = document.getElementById("codeEditor");
 const runTestBtn = document.getElementById("runTestBtn");
 const outputPanel = document.getElementById("outputPanel");
 const submitBtn = document.getElementById("submitBtn");
-const fullscreenBtn = document.getElementById("fullscreenBtn");
-const fullscreenLabel = document.getElementById("fullscreenLabel");
-const examTitle = document.getElementById("examTitle");
 const submitModal = document.getElementById("submitModal");
 const modalTitle = document.getElementById("modalTitle");
 const modalBody = document.getElementById("modalBody");
@@ -417,57 +414,6 @@ modalConfirmBtn.addEventListener("click", () => {
     clearInterval(timerInterval);
   }
   submitModal.hidden = true;
-});
-
-// Fullscreen toggle (supports standard + WebKit/MS prefixes and Alt+Enter shortcut)
-function getFullscreenElement() {
-  return (
-    document.fullscreenElement ||
-    document.webkitFullscreenElement ||
-    document.msFullscreenElement ||
-    null
-  );
-}
-
-function syncFullscreenButton() {
-  const active = Boolean(getFullscreenElement());
-  fullscreenLabel.textContent = active ? "Keluar Fullscreen" : "Fullscreen";
-  fullscreenBtn.classList.toggle("is-fullscreen", active);
-}
-
-async function toggleFullscreen() {
-  const root = document.documentElement;
-  try {
-    if (!getFullscreenElement()) {
-      const enter =
-        root.requestFullscreen ||
-        root.webkitRequestFullscreen ||
-        root.msRequestFullscreen;
-      if (!enter) throw new Error("unsupported");
-      await enter.call(root);
-    } else {
-      const exit =
-        document.exitFullscreen ||
-        document.webkitExitFullscreen ||
-        document.msExitFullscreen;
-      if (exit) await exit.call(document);
-    }
-    syncFullscreenButton();
-  } catch {
-    fullscreenLabel.textContent = "Tekan F11 / Fn+F11";
-    setTimeout(syncFullscreenButton, 3000);
-  }
-}
-
-fullscreenBtn.addEventListener("click", toggleFullscreen);
-examTitle.addEventListener("dblclick", toggleFullscreen);
-document.addEventListener("fullscreenchange", syncFullscreenButton);
-document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
-document.addEventListener("keydown", (event) => {
-  if (event.altKey && event.key === "Enter") {
-    event.preventDefault();
-    toggleFullscreen();
-  }
 });
 
 // Init
